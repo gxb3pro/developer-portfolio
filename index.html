@@ -196,6 +196,105 @@
       font-weight: bold;
     }
 
+    /* Project screenshots */
+
+    .screenshot-gallery {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .screenshot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      min-width: 0;
+    }
+
+    .screenshot-card img {
+      display: block;
+      width: 100%;
+      height: 230px;
+      object-fit: contain;
+      background: #e9efed;
+    }
+
+    .screenshot-card p {
+      padding: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    /* Dashboard slideshow */
+
+    .web-slideshow {
+      max-width: 850px;
+      margin: 20px auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .slideshow-image-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #e9efed;
+    }
+
+    .dashboard-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.7s ease;
+      pointer-events: none;
+    }
+
+    .dashboard-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slideshow-caption {
+      padding: 12px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .slideshow-dots {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      padding: 0 12px 16px;
+    }
+
+    .slideshow-dots button {
+      width: 11px;
+      height: 11px;
+      padding: 0;
+      border: none;
+      border-radius: 50%;
+      background: var(--muted);
+      cursor: pointer;
+    }
+
+    .slideshow-dots button.active {
+      background: var(--accent);
+      transform: scale(1.2);
+    }
+
+    .slideshow-dots button:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
     .education {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -216,6 +315,10 @@
       color: var(--muted);
       margin: 15px auto 25px;
       max-width: 550px;
+    }
+
+    .contact a:not(.button) {
+      color: var(--accent);
     }
 
     footer {
@@ -239,6 +342,46 @@
       section {
         padding: 55px 0;
       }
+
+      /* Keep all three mobile screenshots in one row */
+      .screenshot-gallery {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .screenshot-card img {
+        height: 150px;
+      }
+
+      .screenshot-card p {
+        padding: 7px 4px;
+        font-size: 0.72rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .nav-links {
+        gap: 8px;
+        font-size: 0.72rem;
+      }
+
+      .screenshot-card img {
+        height: 120px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .dashboard-slide {
+        transition: none;
+      }
+
+      .project-card {
+        transition: none;
+      }
     }
   </style>
 </head>
@@ -259,6 +402,7 @@
 
   <main>
     <div class="container">
+
       <section class="hero">
         <div class="eyebrow">Student & Developer</div>
         <h1>Software engineering student obsessed with <span>the future of coding.</span></h1>
@@ -304,154 +448,242 @@
         </div>
       </section>
 
-      
-<div class="projects">
-  <article class="project-card">
-    <h3>HarbourOps Business Platform</h3>
-    <p>
-      A full-stack business platform built with a Java backend,
-      PostgreSQL database and React frontend. Includes backend
-      integration testing and a structured application architecture.
-    </p>
-    <div class="project-tech">
-      Java · Spring Boot · PostgreSQL · React · TypeScript
-    </div>
-    <a class="project-link"
-       href="https://github.com/gxb3pro/business-platform"
-       target="_blank" rel="noopener noreferrer">
-      View on GitHub →
-    </a>
-  </article>
+      <section id="projects">
+        <h2 class="section-heading">Featured Projects</h2>
+        <p class="section-intro">
+          A selection of software projects I've built and worked on.
+        </p>
 
-  <article class="project-card">
-    <h3>HarbourOps Mobile Companion</h3>
-    <p>
-      A cross-platform mobile application extending the HarbourOps
-      experience to mobile devices, developed with React Native
-      and Expo.
-    </p>
-    <div class="project-tech">
-      React Native · Expo · TypeScript
-    </div>
-    <a class="project-link"
-       href="https://github.com/gxb3pro/mobile-companion"
-       target="_blank" rel="noopener noreferrer">
-      View on GitHub →
-    </a>
-  </article>
+        <div class="projects">
+          <article class="project-card">
+            <h3>HarbourOps Business Platform</h3>
+            <p>
+              A full-stack business platform built with a Java backend,
+              PostgreSQL database and React frontend. Includes backend
+              integration testing and a structured application architecture.
+            </p>
+            <div class="project-tech">
+              Java · Spring Boot · PostgreSQL · React · TypeScript
+            </div>
+            <a class="project-link"
+               href="https://github.com/gxb3pro/business-platform"
+               target="_blank" rel="noopener noreferrer">
+              View on GitHub →
+            </a>
+          </article>
 
-  <article class="project-card">
-    <h3>Quality Engineering Suite</h3>
-    <p>
-      An automated testing suite covering backend API functionality
-      and dashboard workflows, demonstrating practical software
-      quality assurance.
-    </p>
-    <div class="project-tech">
-      Playwright · API Testing · UI Testing
-    </div>
-    <a class="project-link"
-       href="https://github.com/gxb3pro/quality-engineering"
-       target="_blank" rel="noopener noreferrer">
-      View on GitHub →
-    </a>
-  </article>
-</div>
+          <article class="project-card">
+            <h3>HarbourOps Mobile Companion</h3>
+            <p>
+              A cross-platform mobile application extending the HarbourOps
+              experience to mobile devices, developed with React Native
+              and Expo.
+            </p>
+            <div class="project-tech">
+              React Native · Expo · TypeScript
+            </div>
+            <a class="project-link"
+               href="https://github.com/gxb3pro/mobile-companion"
+               target="_blank" rel="noopener noreferrer">
+              View on GitHub →
+            </a>
+          </article>
 
+          <article class="project-card">
+            <h3>Quality Engineering Suite</h3>
+            <p>
+              An automated testing suite covering backend API functionality
+              and dashboard workflows, demonstrating practical software
+              quality assurance.
+            </p>
+            <div class="project-tech">
+              Playwright · API Testing · UI Testing
+            </div>
+            <a class="project-link"
+               href="https://github.com/gxb3pro/quality-engineering"
+               target="_blank" rel="noopener noreferrer">
+              View on GitHub →
+            </a>
+          </article>
+        </div>
+      </section>
 
-<section id="screenshots">
-  <h2 class="section-heading">Project Screenshots</h2>
-  <p class="section-intro">
-    A closer look at the HarbourOps mobile application
-    and merchant web dashboard.
-  </p>
+      <section id="screenshots">
+        <h2 class="section-heading">Project Screenshots</h2>
+        <p class="section-intro">
+          A closer look at the HarbourOps mobile application
+          and merchant web dashboard.
+        </p>
 
-  <h3>Mobile Application</h3>
-  <div class="screenshot-gallery">
-    <div class="screenshot-card">
-      <img src="harbourops-mobile-login.webp"
-           alt="HarbourOps mobile login screen">
-      <p>Mobile login screen</p>
-    </div>
+        <h3>Mobile Application</h3>
 
-    <div class="screenshot-card">
-      <img src="harbourops-mobile-customers.webp"
-           alt="HarbourOps mobile customer management">
-      <p>Customer management</p>
-    </div>
+        <div class="screenshot-gallery">
+          <div class="screenshot-card">
+            <img src="harbourops-mobile-login.webp"
+                 alt="HarbourOps mobile login screen">
+            <p>Mobile login</p>
+          </div>
 
-    <div class="screenshot-card">
-      <img src="harbourops-mobile-orders.webp"
-           alt="HarbourOps mobile order management">
-      <p>Order management</p>
-    </div>
-  </div>
+          <div class="screenshot-card">
+            <img src="harbourops-mobile-customers.webp"
+                 alt="HarbourOps mobile customer management">
+            <p>Customers</p>
+          </div>
 
-  <h3 style="margin-top: 45px;">Web Dashboard</h3>
-  <div class="screenshot-gallery">
-    <div class="screenshot-card">
-      <img src="harbourops-web-overview.webp"
-           alt="HarbourOps merchant overview dashboard">
-      <p>Business overview</p>
-    </div>
+          <div class="screenshot-card">
+            <img src="harbourops-mobile-orders.webp"
+                 alt="HarbourOps mobile order management">
+            <p>Orders</p>
+          </div>
+        </div>
 
-    <div class="screenshot-card">
-      <img src="harbourops-web-inventory.webp"
-           alt="HarbourOps inventory management dashboard">
-      <p>Inventory management</p>
-    </div>
+        <h3 style="margin-top: 45px;">Web Dashboard</h3>
 
-    <div class="screenshot-card">
-      <img src="harbourops-web-payments.webp"
-           alt="HarbourOps payments dashboard">
-      <p>Payments and transactions</p>
-    </div>
-  </div>
-</section>
+        <div class="web-slideshow"
+             id="dashboard-slideshow"
+             aria-label="HarbourOps web dashboard screenshots">
 
+          <div class="slideshow-image-container">
+            <img class="dashboard-slide active"
+                 src="harbourops-web-overview.webp"
+                 alt="HarbourOps business overview dashboard">
 
-<section id="education">
-  <h2 class="section-heading">Education</h2>
-  <div class="education">
-    <h3>BSc Information Technology</h3>
-    <p>Specialisation: Software Engineering</p>
-    <p>Institution: Eduvos</p>
-    <p>Campus: Mowbray, Cape Town</p>
-    <p>Expected graduation: 2027</p>
-  </div>
-</section>
-      
-<section id="contact" class="contact">
-  <h2 class="section-heading">Let's Connect</h2>
-  <p>
-    I'm interested in software development opportunities,
-    collaboration and connecting with people in technology.
-  </p>
+            <img class="dashboard-slide"
+                 src="harbourops-web-inventory.webp"
+                 alt="HarbourOps inventory management dashboard">
 
-  <p>
-    <strong>Email:</strong>
-    <a href="mailto:gxvri1l@gmail.com">gxvri1l@gmail.com</a>
-  </p>
+            <img class="dashboard-slide"
+                 src="harbourops-web-payments.webp"
+                 alt="HarbourOps payments and transactions dashboard">
+          </div>
 
-  <p>
-    <strong>Phone:</strong>
-    <a href="tel:+27767545031">+27 76 754 5031</a>
-  </p>
+          <p class="slideshow-caption"
+             id="slideshow-caption"
+             aria-live="polite">
+            Business overview
+          </p>
 
-  <a href="https://github.com/gxb3pro"
-     class="button" target="_blank" rel="noopener noreferrer">
-    Find Me on GitHub
-  </a>
-</section>
+          <div class="slideshow-dots"
+               role="group"
+               aria-label="Choose dashboard screenshot">
+            <button class="active" type="button"
+                    aria-label="Show business overview"
+                    aria-pressed="true"></button>
+            <button type="button"
+                    aria-label="Show inventory management"
+                    aria-pressed="false"></button>
+            <button type="button"
+                    aria-label="Show payments and transactions"
+                    aria-pressed="false"></button>
+          </div>
+        </div>
+      </section>
+
+      <section id="education">
+        <h2 class="section-heading">Education</h2>
+        <div class="education">
+          <h3>BSc Information Technology</h3>
+          <p>Specialisation: Software Engineering</p>
+          <p>Institution: Eduvos</p>
+          <p>Campus: Mowbray, Cape Town</p>
+          <p>Expected graduation: 2027</p>
+        </div>
+      </section>
+
+      <section id="contact" class="contact">
+        <h2 class="section-heading">Let's Connect</h2>
+        <p>
+          I'm interested in software development opportunities,
+          collaboration and connecting with people in technology.
+        </p>
+
+        <p>
+          <strong>Email:</strong>
+          <a href="mailto:gxvri1l@gmail.com">gxvri1l@gmail.com</a>
+        </p>
+
+        <p>
+          <strong>Phone:</strong>
+          <a href="tel:+27767545031">+27 76 754 5031</a>
+        </p>
+
+        <a href="https://github.com/gxb3pro"
+           class="button" target="_blank" rel="noopener noreferrer">
+          Find Me on GitHub
+        </a>
+      </section>
 
     </div>
   </main>
 
   <footer>
     <div class="container">
-      © 2026 Gabriel B. Built with HTML and CSS.
+      © 2026 Gabriel B. Built with HTML, CSS and JavaScript.
     </div>
   </footer>
+
+  <script>
+    const slideshow = document.getElementById("dashboard-slideshow");
+
+    if (slideshow) {
+      const slides = slideshow.querySelectorAll(".dashboard-slide");
+      const dots = slideshow.querySelectorAll(".slideshow-dots button");
+      const caption = document.getElementById("slideshow-caption");
+
+      const captions = [
+        "Business overview",
+        "Inventory management",
+        "Payments and transactions"
+      ];
+
+      let currentSlide = 0;
+      let slideshowTimer;
+
+      function showSlide(index) {
+        slides[currentSlide].classList.remove("active");
+        dots[currentSlide].classList.remove("active");
+        dots[currentSlide].setAttribute("aria-pressed", "false");
+
+        currentSlide = index;
+
+        slides[currentSlide].classList.add("active");
+        dots[currentSlide].classList.add("active");
+        dots[currentSlide].setAttribute("aria-pressed", "true");
+
+        caption.textContent = captions[currentSlide];
+      }
+
+      function nextSlide() {
+        showSlide((currentSlide + 1) % slides.length);
+      }
+
+      function startSlideshow() {
+        stopSlideshow();
+
+        if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          slideshowTimer = setInterval(nextSlide, 10000);
+        }
+      }
+
+      function stopSlideshow() {
+        clearInterval(slideshowTimer);
+      }
+
+      dots.forEach((dot, index) => {
+        dot.addEventListener("click", () => {
+          showSlide(index);
+          startSlideshow();
+        });
+      });
+
+      slideshow.addEventListener("mouseenter", stopSlideshow);
+      slideshow.addEventListener("mouseleave", startSlideshow);
+      slideshow.addEventListener("focusin", stopSlideshow);
+      slideshow.addEventListener("focusout", startSlideshow);
+
+      startSlideshow();
+    }
+  </script>
 
 </body>
 </html>
